@@ -17,13 +17,16 @@
 
   body {
     font-family: var(--font-body);
-    @apply bg-dark-800 text-ink-primary antialiased;
+    background-color: #171719;
+    color: #F8F4F1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  .light body,
   html.light body {
-    @apply bg-light-900 text-ink-dark;
+    background-color: #FAF8F6;
+    color: #252225;
   }
 
   /* Scrollbar */
@@ -38,60 +41,76 @@
 
   /* ── Buttons ── */
   .btn-rose {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-label font-semibold text-sm tracking-wider uppercase
-      bg-rose-gold text-white shadow-rose-md
-      hover:bg-rose-deep hover:shadow-rose-lg
-      transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
+      text-white transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+    font-family: var(--font-label);
     letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: #A87969;
+    box-shadow: 0 4px 24px rgba(168,121,105,0.22);
+  }
+  .btn-rose:hover {
+    background-color: #8B5E50;
+    box-shadow: 0 8px 48px rgba(168,121,105,0.28);
   }
 
   .btn-outline-rose {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-label font-semibold text-sm tracking-wider uppercase
-      border border-rose-gold/50 text-rose-gold
-      hover:border-rose-gold hover:bg-rose-gold/8 hover:text-rose-light
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
       transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+    font-family: var(--font-label);
     letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(168,121,105,0.5);
+    color: #A87969;
+  }
+  .btn-outline-rose:hover {
+    border-color: #A87969;
+    background: rgba(168,121,105,0.08);
+    color: #D9B4A7;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-label text-sm
-      text-ink-secondary hover:text-rose-gold hover:bg-rose-gold/8
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm
       transition-all duration-200;
+    font-family: var(--font-label);
+    color: #BDB5B1;
   }
+  .btn-ghost:hover { color: #A87969; background: rgba(168,121,105,0.08); }
 
   /* ── Cards ── */
   .card {
-    @apply bg-dark-600 border border-white/5 rounded-2xl
-      dark:bg-dark-600 dark:border-white/5;
+    @apply bg-dark-600 border border-white/5 rounded-2xl;
   }
 
   .card-light {
-    @apply bg-light-600 border border-ink-dark/6 rounded-2xl shadow-dark-sm;
+    @apply bg-white border rounded-2xl;
+    border-color: rgba(37,34,37,0.06);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
   }
 
   .glass-rose {
-    @apply backdrop-blur-xl border border-rose-gold/15 rounded-2xl;
+    @apply backdrop-blur-xl rounded-2xl;
+    border: 1px solid rgba(168,121,105,0.15);
     background: rgba(41,40,43,0.7);
   }
 
-  .dark .glass-rose { background: rgba(41,40,43,0.7); }
   html:not(.dark) .glass-rose { background: rgba(255,255,255,0.75); }
 
   /* ── Section Label ── */
   .section-label {
     @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full
-      border border-rose-gold/30 bg-rose-gold/8
-      text-rose-gold font-label text-xs tracking-widest uppercase;
+      text-xs tracking-widest uppercase;
+    font-family: var(--font-label);
+    border: 1px solid rgba(168,121,105,0.30);
+    background: rgba(168,121,105,0.08);
+    color: #A87969;
   }
 
   /* ── Section Title ── */
   .section-title {
-    @apply font-display font-semibold text-4xl md:text-5xl leading-tight;
-    color: inherit;
+    @apply font-semibold text-4xl md:text-5xl leading-tight;
+    font-family: var(--font-display);
   }
-
-  .dark .section-title   { @apply text-ink-primary; }
-  html:not(.dark) .section-title { @apply text-ink-dark; }
 
   /* ── Rose divider ── */
   .rose-divider {
@@ -101,22 +120,28 @@
 
   /* ── Skill tag ── */
   .skill-tag {
-    @apply px-3 py-1.5 rounded-lg border font-label text-xs tracking-wider uppercase
-      border-rose-gold/25 text-ink-secondary bg-rose-gold/5
-      hover:border-rose-gold/60 hover:text-rose-gold hover:bg-rose-gold/10
+    @apply px-3 py-1.5 rounded-lg text-xs tracking-wider uppercase
       transition-all duration-200;
+    font-family: var(--font-label);
+    border: 1px solid rgba(168,121,105,0.25);
+    color: #BDB5B1;
+    background: rgba(168,121,105,0.05);
+  }
+  .skill-tag:hover {
+    border-color: rgba(168,121,105,0.6);
+    color: #A87969;
+    background: rgba(168,121,105,0.10);
   }
 
   /* ── Nav link ── */
   .nav-link {
-    @apply font-label text-xs tracking-widest uppercase px-3 py-2 rounded-lg
-      text-ink-secondary transition-all duration-200
-      hover:text-rose-gold;
+    @apply text-xs tracking-widest uppercase px-3 py-2 rounded-lg
+      transition-all duration-200;
+    font-family: var(--font-label);
+    color: #BDB5B1;
   }
-
-  .nav-link.active {
-    @apply text-rose-gold;
-  }
+  .nav-link:hover  { color: #A87969; }
+  .nav-link.active { color: #A87969; }
 }
 
 /* ── Utilities ──────────────────────────────────────────── */
