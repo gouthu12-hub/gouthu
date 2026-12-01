@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gouthami Bhandari — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET & BASE ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep:    #111015;
+  --bg-card:    #1A1721;
+  --bg-muted:   #201C29;
+  --purple:     #7138C7;
+  --violet:     #9B6BFF;
+  --violet-lt:  #B899FF;
+  --white:      #FFFFFF;
+  --grey:       #D5D1DD;
+  --grey-mid:   #9E98AB;
+  --grey-dark:  #6A6477;
+  --border:     #2E2838;
+  --accent-glow: rgba(113,56,199,0.25);
+}
+
+html { font-size: 10px; }
+
+body {
+  font-family: 'Urbanist', 'system-ui', sans-serif;
+  background: #0E0C13;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  color: var(--grey);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── PAPER ────────────────────────────────────────────────────── */
+.resume {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(155,107,255,0.08),
+    0 32px 80px rgba(0,0,0,0.7),
+    0 0 120px rgba(113,56,199,0.07);
+  position: relative;
+}
+
+/* ─── LEFT PURPLE RAIL ──────────────────────────────────────────── */
+.resume::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--violet), var(--purple), transparent);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   HEADER
+════════════════════════════════════════════════════════════════ */
+.header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 32px 24px 36px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial glow behind name */
+.header::after {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(113,56,199,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Header left ── */
+.header-left { flex: 1; min-width: 0; }
+
+.header-name {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 2.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.header-name span { color: var(--violet); }
+
+.header-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--violet-lt);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-title::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 2px;
+  background: var(--purple);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.header-intro {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--grey-mid);
+  max-width: 400px;
+  margin-bottom: 18px;
+  font-style: italic;
+}
+
+/* Contact row */
+.header-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--grey-mid);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-item:hover { color: var(--violet-lt); }
+
+.contact-icon {
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--violet);
+  flex-shrink: 0;
+}
+
+/* ── Header right — photo ── */
+.header-photo-wrap {
+  flex-shrink: 0;
+  width: 108px; height: 108px;
+  border-radius: 16px;
+  border: 2px solid var(--purple);
+  box-shadow:
+    0 0 0 4px rgba(113,56,199,0.18),
+    0 8px 32px rgba(0,0,0,0.5);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: var(--bg-muted);
+}
+
+.header-photo-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Photo placeholder (shown when img fails) */
+.photo-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-muted);
+}
+
+.photo-placeholder svg { color: var(--purple); }
+.photo-placeholder p {
+  font-size: 0.6rem;
+  color: var(--grey-dark);
+  text-align: center;
+  padding: 0 6px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BODY — TWO COLUMNS
+════════════════════════════════════════════════════════════════ */
+.body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(297mm - 160px);
+}
+
+/* ─── LEFT COLUMN ───────────────────────────────────────────────── */
+.col-left {
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 28px 20px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ─── RIGHT COLUMN ──────────────────────────────────────────────── */
+.col-right {
+  padding: 28px 32px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SECTION HEADINGS
+════════════════════════════════════════════════════════════════ */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.section-heading-text {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.section-heading-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+.section-heading-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--purple);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PROFESSIONAL SUMMARY
+════════════════════════════════════════════════════════════════ */
+.summary-text {
+  font-size: 0.78rem;
+  line-height: 1.72;
+  color: var(--grey-mid);
+  font-weight: 400;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SKILLS
+════════════════════════════════════════════════════════════════ */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.skill-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--violet);
+  flex-shrink: 0;
+}
+
+.skill-bar-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--purple), var(--violet));
+}
+
+/* ════════════════════════════════════════════════════════════════
+   EDUCATION
+════════════════════════════════════════════════════════════════ */
+.edu-card {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.edu-degree {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.edu-institute {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--violet-lt);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.edu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.edu-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.edu-badge.cgpa {
+  background: rgba(113,56,199,0.2);
+  border: 1px solid rgba(113,56,199,0.4);
+  color: var(--violet-lt);
+}
+
+.edu-badge.sem {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--grey-mid);
+}
+
+.edu-badge.loc {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--grey-dark);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CERTIFICATIONS (LEFT)
+════════════════════════════════════════════════════════════════ */
+.cert-card {
+  background: var(--bg-muted);
+  border: 1px solid rgba(113,56,199,0.3);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.cert-icon-wrap {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: rgba(113,56,199,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--violet);
+}
+
+.cert-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.cert-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #4ADE80;
+  background: rgba(74,222,128,0.1);
+  border: 1px solid rgba(74,222,128,0.25);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PROJECTS (RIGHT)
+════════════════════════════════════════════════════════════════ */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-card {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--purple), var(--violet), transparent);
+}
+
+.project-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-title {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.project-tag {
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: rgba(155,107,255,0.1);
+  border: 1px solid rgba(155,107,255,0.25);
+  border-radius: 4px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.project-desc {
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--grey-mid);
+  margin-bottom: 10px;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tech-pill {
+  font-size: 0.63rem;
+  font-weight: 500;
+  color: var(--grey-dark);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   HACKATHONS (RIGHT)
+════════════════════════════════════════════════════════════════ */
+.hackathon-banner {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hackathon-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--purple), var(--violet), transparent);
+}
+
+.hackathon-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hack-number {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--violet);
+  line-height: 1;
+}
+
+.hack-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.hack-label span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--grey-mid);
+}
+
+.hack-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.hack-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--grey-mid);
+}
+
+.hack-pill-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--purple);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   GITHUB PROFILE (RIGHT)
+════════════════════════════════════════════════════════════════ */
+.github-card {
+  background: var(--bg-muted);
+  border: 1px solid rgba(113,56,199,0.3);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.github-icon-wrap {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: rgba(113,56,199,0.2);
+  border: 1px solid rgba(113,56,199,0.4);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--violet);
+}
+
+.github-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+  margin-bottom: 3px;
+}
+
+.github-url {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--violet-lt);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PRINT STYLES
+════════════════════════════════════════════════════════════════ */
+@media print {
+  body { background: none; padding: 0; }
+  .resume {
+    width: 210mm;
+    min-height: 297mm;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+  }
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
+
+/* ─── PRINT BUTTON (screen only) ───────────────────────────────── */
+.print-btn {
+  position: fixed;
+  top: 20px; right: 20px;
+  z-index: 999;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--purple), var(--violet));
+  color: #fff;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(113,56,199,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.print-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(113,56,199,0.5); }
+@media print { .print-btn { display: none; } }
+
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">⬇ Print / Save PDF</button>
+
+<div class="resume">
+
+  <!-- ══════════════════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════════════════ -->
+  <header class="header">
+
+    <div class="header-left">
+      <h1 class="header-name">GOUTHAMI<br><span>BHANDARI</span></h1>
+      <p class="header-title">Computer Science &amp; Engineering Student</p>
+      <p class="header-intro">
+        Passionate about technology, artificial intelligence and software development.
+        Interested in building practical solutions, exploring emerging technologies
+        and participating in innovative projects.
+      </p>
+
+      <div class="header-contacts">
+        <!-- Location -->
+        <span class="contact-item">
+          <span class="contact-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          Shivamogga, Karnataka, India
+        </span>
+        <!-- Phone -->
+        <a href="tel:+919108196146" class="contact-item">
+          <span class="contact-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.35 2 2 0 0 1 3.63 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          +91 9108196146
+        </a>
+        <!-- Email -->
+        <a href="mailto:gouthami6030@gmail.com" class="contact-item">
+          <span class="contact-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          gouthami6030@gmail.com
+        </a>
+        <!-- GitHub -->
+        <a href="https://github.com/gouthu12-hub" target="_blank" rel="noopener" class="contact-item">
+          <span class="contact-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </span>
+          github.com/gouthu12-hub
+        </a>
+      </div>
+    </div>
+
+    <!-- PHOTO -->
+    <div class="header-photo-wrap">
+      <!--
+        PHOTO INSTRUCTIONS:
+        Replace the src below with the actual base64 image or a URL.
+        Example: src="data:image/jpeg;base64,/9j/4AAQ..."
+        Or:       src="/your-photo.jpg"
+
+        The photograph of Gouthami Bhandari (pink top, long dark hair,
+        standing against a light wall) should be placed here.
+      -->
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='108' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' fill='%231A1721'/%3E%3Ccircle cx='54' cy='36' r='22' fill='%232E2838'/%3E%3Cellipse cx='54' cy='88' rx='30' ry='24' fill='%232E2838'/%3E%3Ccircle cx='54' cy='36' r='14' fill='%23392F4A'/%3E%3Ctext x='54' y='40' font-family='sans-serif' font-size='16' fill='%239B6BFF' text-anchor='middle' dominant-baseline='middle'%3EG%3C/text%3E%3Ctext x='54' y='70' font-family='sans-serif' font-size='7' fill='%236A6477' text-anchor='middle'%3EAdd your photo%3C/text%3E%3Ctext x='54' y='80' font-family='sans-serif' font-size='6' fill='%234A4257' text-anchor='middle'%3Erun embed-photo.cjs%3C/text%3E%3C/svg%3E"
+        alt="Gouthami Bhandari"
+        id="profile-photo"
+      />
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       BODY
+  ══════════════════════════════════════════════════════════════ -->
+  <div class="body">
+
+    <!-- ────────────────────────────────────────────────────────────
+         LEFT COLUMN
+    ──────────────────────────────────────────────────────────── -->
+    <div class="col-left">
+
+      <!-- PROFESSIONAL SUMMARY -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Summary</span>
+          <span class="section-heading-line"></span>
+        </div>
+        <p class="summary-text">
+          Computer Science and Engineering student at PESITM, Shivamogga,
+          with a CGPA of <strong style="color:var(--violet-lt)">8.4</strong>.
+          Proficient in Python, C and Java, with academic project experience
+          in a Smart Railway Gate model and a Temperature-Based Fan Speed Controller.
+          Participated in three hackathons and completed an Introduction to AI course.
+          Eager to apply programming knowledge, develop practical solutions and
+          explore emerging technologies.
+        </p>
+      </section>
+
+      <!-- TECHNICAL SKILLS -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Technical Skills</span>
+          <span class="section-heading-line"></span>
+        </div>
+        <div class="skills-list">
+
+          <div class="skill-item">
+            <div class="skill-name">
+              <span class="skill-dot"></span>Python
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:78%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-name">
+              <span class="skill-dot"></span>C Programming
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:72%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-name">
+              <span class="skill-dot"></span>Java
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:65%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-name">
+              <span class="skill-dot"></span>Artificial Intelligence
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:60%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-name">
+              <span class="skill-dot"></span>Software Development
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:68%"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-name">
+              <span class="skill-dot"></span>Problem-Solving
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="width:80%"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Education</span>
+          <span class="section-heading-line"></span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Engineering<br>Computer Science &amp; Engineering</div>
+          <div class="edu-institute">PES Institute of Technology &amp; Management (PESITM)</div>
+          <div class="edu-meta">
+            <span class="edu-badge cgpa">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              CGPA 8.4
+            </span>
+            <span class="edu-badge sem">3rd Semester</span>
+            <span class="edu-badge loc">Shivamogga, KA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Certifications</span>
+          <span class="section-heading-line"></span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <div class="cert-title">Introduction to Artificial Intelligence</div>
+            <span class="cert-status">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+              Completed
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AREAS OF INTEREST -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Interests</span>
+          <span class="section-heading-line"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div class="hack-pill"><span class="hack-pill-dot"></span>Artificial Intelligence</div>
+          <div class="hack-pill"><span class="hack-pill-dot"></span>Software Development</div>
+          <div class="hack-pill"><span class="hack-pill-dot"></span>Embedded Systems</div>
+          <div class="hack-pill"><span class="hack-pill-dot"></span>Problem-Solving &amp; Algorithms</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ────────────────────────────────────────────────────────────
+         RIGHT COLUMN
+    ──────────────────────────────────────────────────────────── -->
+    <div class="col-right">
+
+      <!-- ACADEMIC PROJECTS -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Academic Projects</span>
+          <span class="section-heading-line"></span>
+        </div>
+
+        <div class="projects-list">
+
+          <!-- Project 1 -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Smart Railway Gate</div>
+              <span class="project-tag">Embedded Systems</span>
+            </div>
+            <p class="project-desc">
+              Developed an academic prototype focused on railway gate automation using smart
+              systems to support safer railway-crossing operations. The prototype demonstrates
+              how sensor-based input can automatically trigger gate mechanisms, reducing manual
+              intervention and improving safety at level crossings.
+            </p>
+            <div class="project-tech">
+              <span class="tech-pill">Embedded C</span>
+              <span class="tech-pill">Microcontroller</span>
+              <span class="tech-pill">Sensors</span>
+              <span class="tech-pill">Automation</span>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">Temperature-Based Fan Speed Controller</div>
+              <span class="project-tag">Control Systems</span>
+            </div>
+            <p class="project-desc">
+              Developed an academic project focused on automatically adjusting fan speed
+              according to ambient temperature, demonstrating a practical application of
+              feedback-based temperature control. The system reads sensor values and
+              proportionally modulates motor speed using PWM signals.
+            </p>
+            <div class="project-tech">
+              <span class="tech-pill">C Programming</span>
+              <span class="tech-pill">Microcontroller</span>
+              <span class="tech-pill">Temperature Sensor</span>
+              <span class="tech-pill">PWM Control</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- HACKATHON EXPERIENCE -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Hackathon Experience</span>
+          <span class="section-heading-line"></span>
+        </div>
+
+        <div class="hackathon-banner">
+          <div class="hackathon-count">
+            <div class="hack-number">3</div>
+            <div class="hack-label">
+              Hackathons Participated
+              <span>Time-bound competitive development events</span>
+            </div>
+          </div>
+          <div class="hack-highlights">
+            <div class="hack-pill"><span class="hack-pill-dot"></span>Collaborative Problem-Solving</div>
+            <div class="hack-pill"><span class="hack-pill-dot"></span>Teamwork &amp; Communication</div>
+            <div class="hack-pill"><span class="hack-pill-dot"></span>Idea Development</div>
+            <div class="hack-pill"><span class="hack-pill-dot"></span>Innovation Under Pressure</div>
+            <div class="hack-pill"><span class="hack-pill-dot"></span>Rapid Prototyping</div>
+            <div class="hack-pill"><span class="hack-pill-dot"></span>Time-bound Delivery</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GITHUB PROFILE -->
+      <section>
+        <div class="section-heading">
+          <span class="section-heading-dot"></span>
+          <span class="section-heading-text">Professional Profile</span>
+          <span class="section-heading-line"></span>
+        </div>
+
+        <div class="github-card">
+          <div class="github-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </div>
+          <div>
+            <div class="github-label">GitHub</div>
+            <a href="https://github.com/gouthu12-hub" target="_blank" rel="noopener" class="github-url">
+              github.com/gouthu12-hub
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <!-- end col-right -->
+
+  </div>
+  <!-- end body -->
+
+</div>
+<!-- end resume -->
+
+<script>
+/*
+  PHOTO INJECTION
+  ───────────────────────────────────────────────────────────────
+  The photograph of Gouthami Bhandari (pink top, long dark hair)
+  has been uploaded in this session but cannot be embedded as
+  base64 by the code editor directly.
+
+  TO ADD YOUR PHOTO:
+  Option A — Easiest (web server):
+    1. Copy your photo to: public/gouthami-photo.jpg
+    2. Change the img src to:  src="/gouthami-photo.jpg"
+
+  Option B — Self-contained PDF (base64):
+    1. Run in terminal:
+         node -e "const fs=require('fs'); const b=fs.readFileSync('public/gouthami-photo.jpg').toString('base64'); console.log('data:image/jpeg;base64,'+b);" > photo-b64.txt
+    2. Copy the output and paste it as the src value of #profile-photo.
+
+  The placeholder SVG above will show until the real photo is added.
+*/
+
+// Auto-attempt to load from common paths
+(function() {
+  const img = document.getElementById('profile-photo');
+  const paths = [
+    '/gouthami-photo.jpg',
+    '/profile.jpg',
+    '/gouthami-bhandari.jpg',
+    './gouthami-photo.jpg',
+  ];
+  let tried = 0;
+  function tryNext() {
+    if (tried >= paths.length) return;
+    img.src = paths[tried++];
+  }
+  img.addEventListener('error', tryNext);
+  tryNext();
+})();
+</script>
+
+</body>
+</html>
