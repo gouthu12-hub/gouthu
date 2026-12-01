@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
-import { Search, X, ArrowRight, Command } from 'lucide-react'
+import { Search, X, ArrowRight } from 'lucide-react'
 import { searchPortfolio } from '../data/searchIndex'
 
 /* ─────────────────────────────────────────────────────────────────
